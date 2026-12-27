@@ -1,0 +1,1257 @@
+{
+  "info": {
+    "name": "APIMink API examples",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Start with IP. Requests can consume credits. Availability varies by deployment. Use local variables for sensitive values."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://apimink.com",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Start here",
+      "item": [
+        {
+          "name": "IP lookup",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/ip?ip=8.8.8.8",
+            "description": ""
+          }
+        },
+        {
+          "name": "IP with security signals",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/ip?ip=8.8.8.8&fields=security",
+            "description": "Adds three list look-ups to the location answer: hosting (AWS, Google Cloud, Cloudflare ranges), tor (the Tor Project's exit list) and vpn (a community list). Each is yes, no or unknown. unknown means the list is missing or stale; it does not mean no. Costs one extra credit only when all three checks are available for this IP address family."
+          }
+        }
+      ]
+    },
+    {
+      "name": "PDF toolbox",
+      "item": [
+        {
+          "name": "merge",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/merge",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/terms.pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "split",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/split",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "rotate",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/rotate",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                },
+                {
+                  "key": "angle",
+                  "type": "text",
+                  "value": "90"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "pages",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/pages",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                },
+                {
+                  "key": "pages",
+                  "type": "text",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "metadata",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/metadata",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "set-metadata",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/set-metadata",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                },
+                {
+                  "key": "title",
+                  "type": "text",
+                  "value": "Order 0042"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "clear-metadata",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/clear-metadata",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "bookmarks",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/bookmarks",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "set-bookmarks",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/set-bookmarks",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                },
+                {
+                  "key": "bookmarks",
+                  "type": "text",
+                  "value": "[{\"title\":\"Order\",\"page\":1,\"level\":1}]"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "insert",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/insert",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/terms.pdf"
+                },
+                {
+                  "key": "at",
+                  "type": "text",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "extract-text",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/extract-text",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "watermark",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/watermark",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                },
+                {
+                  "key": "text",
+                  "type": "text",
+                  "value": "DRAFT"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "page-numbers",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/page-numbers",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "protect",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/protect",
+            "description": "Supply a disposable pdfPassword locally and save the response PDF.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                },
+                {
+                  "key": "user_password",
+                  "type": "text",
+                  "value": "{{pdfPassword}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "unlock",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/unlock",
+            "description": "Select the protected PDF and supply its pdfPassword locally.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": null
+                },
+                {
+                  "key": "password",
+                  "type": "text",
+                  "value": "{{pdfPassword}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "compress",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/compress",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "pdf-to-jpg",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/pdf-to-jpg",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                },
+                {
+                  "key": "first",
+                  "type": "text",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "pdf-to-png",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/pdf-to-png",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                },
+                {
+                  "key": "first",
+                  "type": "text",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "header-footer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/header-footer",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                },
+                {
+                  "key": "header",
+                  "type": "text",
+                  "value": "Order 0042"
+                },
+                {
+                  "key": "footer",
+                  "type": "text",
+                  "value": "Page {n} of {total}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "stamp-pdf",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/stamp-pdf",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/terms.pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "redact",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/redact",
+            "description": "Simple text pages only. Unverifiable removal returns 422 without charge.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                },
+                {
+                  "key": "regions",
+                  "type": "text",
+                  "value": "[{\"page\":1,\"bbox\":[0.09,0.09,0.9,0.13]}]"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "validate",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/validate",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "form",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/form",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/form.pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "set-form",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/set-form",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/form.pdf"
+                },
+                {
+                  "key": "fields",
+                  "type": "text",
+                  "value": "{\"first_name\":\"Ada\"}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "flatten-form",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/flatten-form",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/form.pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "attachments",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/attachments",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "extract-attachments",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/extract-attachments",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "add-attachments",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/add-attachments",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/product.png"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "sign",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/sign",
+            "description": "Select the PDF first, then your .pfx / .p12 certificate. Synchronous only. The entire multipart request must fit the inline limit (at most 8 MiB). Set the certificatePassword variable locally; never commit it.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/order.pdf"
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": null
+                },
+                {
+                  "key": "certificate_password",
+                  "type": "text",
+                  "value": "{{certificatePassword}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lookups",
+      "item": [
+        {
+          "name": "Phone",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/phone?number=%2B442079460018",
+            "description": ""
+          }
+        },
+        {
+          "name": "Rates",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/exchange?base=USD",
+            "description": ""
+          }
+        },
+        {
+          "name": "User agent",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/user-agent?ua=Mozilla%2F5.0%20Chrome%2F131.0.0.0",
+            "description": ""
+          }
+        },
+        {
+          "name": "Country",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/countries/DE",
+            "description": ""
+          }
+        },
+        {
+          "name": "Countries",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/countries?codes=DE,FR",
+            "description": ""
+          }
+        },
+        {
+          "name": "VAT",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/vat/FR61954506077",
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "JSON tools",
+      "item": [
+        {
+          "name": "email",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/email",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"sales@example.com\",\n  \"dns\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "timezone",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/timezone",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zone\": \"Europe/Paris\",\n  \"at\": \"2026-07-01T12:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "iban",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/iban",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"iban\": \"GB82WEST12345698765432\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "swift",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/swift",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bic\": \"DEUTDEFF500\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "routing",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/routing",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"country\": \"US\",\n  \"number\": \"111000038\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "tax-id",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/tax-id",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"country\": \"GB\",\n  \"number\": \"GB815382334\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "holidays",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/holidays",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"country\": \"US\",\n  \"date\": \"2026-12-25\",\n  \"add\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "barcodes",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/barcodes",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"SKU-4815\",\n  \"format\": \"QR_CODE\",\n  \"size\": 320\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "domain",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/domain",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domain\": \"example.com\",\n  \"tls\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "web/diff",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/web/diff",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"previous_html\": \"<main><p>Price 29 USD</p></main>\",\n  \"html\": \"<main><p>Price 35 USD</p></main>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "web/extract",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/web/extract",
+            "description": "",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"html\": \"<main><h1>Field notes</h1><p>Day one</p></main>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rendering and conversion",
+      "item": [
+        {
+          "name": "HTML to PDF",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/from-html",
+            "description": "Turns inline HTML into a PDF. To use your own stylesheets, images, fonts or scripts, upload an index.html together with those files as file parts named files instead of the html field, and reference each file by its name alone. See the HTML to PDF page for the exact form.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "html",
+                  "type": "text",
+                  "value": "<h1>Invoice 0042</h1>"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HTML with assets to PDF",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/from-html",
+            "description": "Send exactly one index.html and uniquely named local assets. Do not combine files with html, url or markdown.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/index.html"
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "fixtures/product.png"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Screenshot",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/screenshots",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "html",
+                  "type": "text",
+                  "value": "<h1>Field notes</h1>"
+                },
+                {
+                  "key": "format",
+                  "type": "text",
+                  "value": "png"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Resize",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/images",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "fixtures/product.png"
+                },
+                {
+                  "key": "width",
+                  "type": "text",
+                  "value": "240"
+                },
+                {
+                  "key": "format",
+                  "type": "text",
+                  "value": "png"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove background",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/images/remove-background",
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "fixtures/product.png"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Office to PDF",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/office/to-pdf",
+            "description": "Convert the bundled sample DOCX.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "fixtures/order.docx"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "OCR and document parsing (requires worker)",
+      "item": [
+        {
+          "name": "1. Request a signed upload",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/uploads",
+            "description": "Use the bundled order.pdf. Keep the returned file_id, URL and headers local.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"files\": [\n    {\n      \"name\": \"order.pdf\",\n      \"size\": 804,\n      \"content_type\": \"application/pdf\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2. Upload the sample PDF",
+          "request": {
+            "method": "PUT",
+            "url": "{{signedUploadUrl}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Paste the signed URL into a temporary local variable. Check its host and add only the exact slot.headers from step 1. Do not send the API key.",
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": "fixtures/order.pdf"
+              }
+            }
+          }
+        },
+        {
+          "name": "3. Submit an OCR job",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/pdf/jobs",
+            "description": "Set fileId locally to the file_id from step 1.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_ids\": [\n    \"{{fileId}}\"\n  ],\n  \"operation\": \"ocr\",\n  \"fields\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4. Check status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/pdf/jobs/{{jobId}}",
+            "description": "Set jobId locally from step 3. On success, open result.url privately without API authorization."
+          }
+        },
+        {
+          "name": "5. Submit a document parsing job",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/documents/parse",
+            "description": "Reuse fileId from step 1 after the upload in step 2. This submits a separate billable job.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_id\": \"{{fileId}}\",\n  \"ocr\": \"auto\",\n  \"chunking\": {\n    \"max_chars\": 1200,\n    \"overlap_chars\": 120\n  },\n  \"limits\": {\n    \"max_pages\": 50,\n    \"max_ocr_pages\": 10\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6. Check parsing status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/pdf/jobs/{{jobId}}",
+            "description": "Use the jobId from step 5. Download result.url without API authorization for Markdown and chunks."
+          }
+        },
+        {
+          "name": "7. Extract order fields",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/v1/documents/extract",
+            "description": "Reuse the uploaded order.pdf. This submits a separate billable job.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_id\": \"{{fileId}}\",\n  \"template\": \"order\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8. Check extraction status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/v1/pdf/jobs/{{jobId}}",
+            "description": "Set jobId to the id from step 7. Download result.url without API authorization."
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Successful response', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+        ]
+      }
+    }
+  ]
+}

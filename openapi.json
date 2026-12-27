@@ -1,0 +1,5453 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "APIMink API examples",
+    "version": "1.2.0",
+    "description": "Common requests for 26 products. Includes preview operations. Check /api/catalog for isLive before use. API calls may consume credits. Signed storage URLs must not receive API credentials."
+  },
+  "servers": [
+    {
+      "url": "https://apimink.com"
+    }
+  ],
+  "externalDocs": {
+    "url": "https://apimink.com/docs.md"
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "responses": {
+      "Problem": {
+        "description": "Request failed. Inspect HTTP status, code and request ID. Do not repeat a paid POST without confirming its retry policy.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/v1/ip": {
+      "get": {
+        "operationId": "getIp",
+        "tags": [
+          "ip-geolocation"
+        ],
+        "summary": "IP address and country code",
+        "externalDocs": {
+          "url": "https://apimink.com/products/ip-geolocation.md"
+        },
+        "responses": {
+          "200": {
+            "description": "IP address and country code",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ip": {
+                      "type": "object"
+                    },
+                    "type": {
+                      "type": "object"
+                    },
+                    "continent_code": {
+                      "type": "object"
+                    },
+                    "continent_name": {
+                      "type": "object"
+                    },
+                    "country_code": {
+                      "type": "object"
+                    },
+                    "country_name": {
+                      "type": "object"
+                    },
+                    "region_code": {
+                      "type": "object"
+                    },
+                    "region_name": {
+                      "type": "object"
+                    },
+                    "city_name": {
+                      "type": "object"
+                    },
+                    "postal_code": {
+                      "type": "object"
+                    },
+                    "latitude": {
+                      "type": "object"
+                    },
+                    "longitude": {
+                      "type": "object"
+                    },
+                    "accuracy_radius": {
+                      "type": "object"
+                    },
+                    "time_zone": {
+                      "type": "object"
+                    },
+                    "is_eu": {
+                      "type": "object"
+                    },
+                    "connection": {
+                      "type": "object"
+                    },
+                    "precision": {
+                      "type": "object"
+                    },
+                    "source": {
+                      "type": "object"
+                    },
+                    "security": {
+                      "type": "object",
+                      "properties": {
+                        "signals": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "enum": [
+                                  "tor",
+                                  "hosting",
+                                  "vpn"
+                                ]
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "yes",
+                                  "no",
+                                  "unknown"
+                                ],
+                                "description": "unknown means the list is missing or stale. It does not mean no."
+                              },
+                              "detail": {
+                                "type": "string",
+                                "nullable": true,
+                                "description": "What matched: provider, service and region, or the list."
+                              },
+                              "source": {
+                                "type": "string",
+                                "nullable": true,
+                                "description": "Which lists answered. null when status is unknown."
+                              },
+                              "confidence": {
+                                "type": "string",
+                                "nullable": true,
+                                "description": "official: published by the provider or the Tor Project. community: maintained by volunteers; known to have gaps."
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "status"
+                            ]
+                          }
+                        },
+                        "checked_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "lists_fetched_at": {
+                          "type": "object",
+                          "nullable": true,
+                          "description": "When each list was fetched. null when no list is loaded."
+                        },
+                        "lists_stale": {
+                          "type": "boolean",
+                          "description": "true when at least one list is older than the freshness window."
+                        }
+                      },
+                      "required": [
+                        "signals",
+                        "checked_at",
+                        "lists_stale"
+                      ],
+                      "nullable": true,
+                      "description": "Only present when fields=security was requested."
+                    }
+                  },
+                  "required": [
+                    "ip",
+                    "type"
+                  ]
+                },
+                "example": {
+                  "ip": "8.8.8.8",
+                  "type": "ipv4",
+                  "continent_code": "NA",
+                  "continent_name": "North America",
+                  "country_code": "US",
+                  "country_name": "United States",
+                  "region_code": "CA",
+                  "region_name": "California",
+                  "city_name": "Mountain View",
+                  "postal_code": "94043",
+                  "latitude": 37.38605,
+                  "longitude": -122.08385,
+                  "accuracy_radius": 1000,
+                  "time_zone": "America/Los_Angeles",
+                  "is_eu": false,
+                  "connection": {
+                    "asn": 15169,
+                    "organization": "Google LLC",
+                    "network": "8.8.8.0/24"
+                  },
+                  "precision": "fixture",
+                  "source": "fixture",
+                  "security": {
+                    "signals": [
+                      {
+                        "name": "tor",
+                        "status": "no",
+                        "detail": null,
+                        "source": "torproject",
+                        "confidence": "official"
+                      },
+                      {
+                        "name": "hosting",
+                        "status": "no",
+                        "detail": null,
+                        "source": "aws,gcp,cloudflare",
+                        "confidence": "official"
+                      },
+                      {
+                        "name": "vpn",
+                        "status": "no",
+                        "detail": null,
+                        "source": "x4b",
+                        "confidence": "community"
+                      }
+                    ],
+                    "checked_at": "2026-12-24T10:00:00Z",
+                    "lists_fetched_at": {
+                      "tor": "2026-12-24T09:53:10Z",
+                      "aws": "2026-12-24T09:53:11Z",
+                      "gcp": "2026-12-24T09:53:12Z",
+                      "vpn4": "2026-12-24T09:53:13Z"
+                    },
+                    "lists_stale": false
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "ip",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "8.8.8.8"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "zh",
+            "description": "Names in these languages too, comma separated (en, zh, de, fr, es, it)."
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "security",
+            "description": "Field groups to add to the answer. security adds the hosting, Tor and VPN signals."
+          }
+        ]
+      }
+    },
+    "/v1/phone": {
+      "get": {
+        "operationId": "getPhone",
+        "tags": [
+          "phone-validation"
+        ],
+        "summary": "Phone validity and formatting",
+        "externalDocs": {
+          "url": "https://apimink.com/products/phone-validation.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Phone validity and formatting",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "number": "+442079460018",
+                  "valid": true,
+                  "possible": true,
+                  "country_code": "44",
+                  "region_code": "GB",
+                  "national_number": "2079460018",
+                  "line_type": "fixed_line",
+                  "format": {
+                    "e164": "+442079460018",
+                    "international": "+44 20 7946 0018",
+                    "national": "020 7946 0018"
+                  },
+                  "location": "London",
+                  "carrier": null,
+                  "carrier_reliable": false,
+                  "time_zones": [
+                    "Europe/London"
+                  ],
+                  "reachability": "not_checked",
+                  "source": "libphonenumber"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "number",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "+442079460018"
+          }
+        ]
+      }
+    },
+    "/v1/user-agent": {
+      "get": {
+        "operationId": "getUserAgent",
+        "tags": [
+          "user-agent"
+        ],
+        "summary": "Browser and device",
+        "externalDocs": {
+          "url": "https://apimink.com/products/user-agent.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Browser and device",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                  "browser": {
+                    "name": "Chrome",
+                    "version": "131.0.0.0",
+                    "major": "131"
+                  },
+                  "engine": {
+                    "name": "Blink",
+                    "version": "131.0.0.0",
+                    "major": null
+                  },
+                  "os": {
+                    "name": "Windows",
+                    "version": "10",
+                    "major": null
+                  },
+                  "device": null,
+                  "cpu": "amd64",
+                  "is_bot": false,
+                  "bot": null,
+                  "source": "ua-parser"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "ua",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Mozilla/5.0 Chrome/131.0.0.0"
+          }
+        ]
+      }
+    },
+    "/v1/countries/{code}": {
+      "get": {
+        "operationId": "getCountriesCode",
+        "tags": [
+          "country-data"
+        ],
+        "summary": "Country by code",
+        "externalDocs": {
+          "url": "https://apimink.com/products/country-data.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Country by code",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "DE"
+          }
+        ]
+      }
+    },
+    "/v1/countries": {
+      "get": {
+        "operationId": "getCountries",
+        "tags": [
+          "country-data"
+        ],
+        "summary": "Country data for Germany and France",
+        "externalDocs": {
+          "url": "https://apimink.com/products/country-data.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Country data for Germany and France",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "countries": [
+                    {
+                      "cca2": "DE",
+                      "cca3": "DEU",
+                      "ccn3": "276",
+                      "cioc": "GER",
+                      "name": {
+                        "common": "Germany",
+                        "official": "Federal Republic of Germany"
+                      },
+                      "capital": [
+                        "Berlin"
+                      ],
+                      "region": "Europe",
+                      "subregion": "Western Europe",
+                      "languages": [
+                        {
+                          "code": "deu",
+                          "name": "German"
+                        }
+                      ],
+                      "currencies": [
+                        {
+                          "code": "EUR",
+                          "name": "Euro",
+                          "symbol": "€"
+                        }
+                      ],
+                      "area": 357114,
+                      "population": 83287273,
+                      "tld": [
+                        ".de"
+                      ],
+                      "flag": "🇩🇪",
+                      "borders": [
+                        "AUT",
+                        "BEL",
+                        "CZE",
+                        "DNK",
+                        "FRA",
+                        "LUX",
+                        "NLD",
+                        "POL",
+                        "CHE"
+                      ],
+                      "latlng": [
+                        51,
+                        9
+                      ],
+                      "landlocked": false,
+                      "independent": true,
+                      "unMember": true,
+                      "status": "officially-assigned"
+                    }
+                  ],
+                  "count": 1,
+                  "total": 1,
+                  "not_found": null,
+                  "attribution": "Country data from github.com/mledoze/countries (ODbL 1.0). Population from The World Bank: World Development Indicators, SP.POP.TOTL, 2023 (CC BY 4.0). This service is not endorsed by The World Bank.",
+                  "dataset": "2026-11-11"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "codes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "DE,FR"
+          }
+        ]
+      }
+    },
+    "/v1/exchange": {
+      "get": {
+        "operationId": "getExchange",
+        "tags": [
+          "exchange-rates"
+        ],
+        "summary": "Reference rates in USD",
+        "externalDocs": {
+          "url": "https://apimink.com/products/exchange-rates.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Reference rates in USD",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "base": "USD",
+                  "date": "2026-12-04",
+                  "requested_date": null,
+                  "fell_back": false,
+                  "derived": true,
+                  "rates": {
+                    "EUR": 0.92584,
+                    "GBP": 0.77227,
+                    "JPY": 161.05
+                  },
+                  "count": 29,
+                  "source": "ecb",
+                  "attribution": "Reference rates published by the European Central Bank. For information purposes only; not for transaction purposes."
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "base",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "USD"
+          }
+        ]
+      }
+    },
+    "/v1/vat/{number}": {
+      "get": {
+        "operationId": "getVatNumber",
+        "tags": [
+          "vat-validation"
+        ],
+        "summary": "VAT format and registration status",
+        "externalDocs": {
+          "url": "https://apimink.com/products/vat-validation.md"
+        },
+        "responses": {
+          "200": {
+            "description": "VAT format and registration status",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "country": "FR",
+                  "number": "61954506077",
+                  "vat_number": "FR61954506077",
+                  "format_valid": true,
+                  "checksum": "not_checked",
+                  "registered": true,
+                  "name": "SASU RENAULT TRUCKS",
+                  "address": "99 RTE DE LYON\n69800 ST PRIEST",
+                  "checked_at": "2026-12-06T14:09:32.748Z",
+                  "source": "vies",
+                  "request_identifier": null
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "FR61954506077"
+          }
+        ]
+      }
+    },
+    "/v1/pdf/from-html": {
+      "post": {
+        "operationId": "postPdfFromHtml",
+        "tags": [
+          "html-to-pdf"
+        ],
+        "summary": "PDF invoice",
+        "externalDocs": {
+          "url": "https://apimink.com/products/html-to-pdf.md"
+        },
+        "responses": {
+          "200": {
+            "description": "PDF invoice",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "html": {
+                    "type": "string",
+                    "example": "<h1>Invoice 0042</h1>"
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "markdown": {
+                    "type": "string"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "A4",
+                      "A3",
+                      "A5",
+                      "Letter",
+                      "Legal"
+                    ]
+                  },
+                  "scale": {
+                    "type": "string"
+                  },
+                  "landscape": {
+                    "type": "string",
+                    "enum": [
+                      "true",
+                      "false"
+                    ]
+                  },
+                  "print_background": {
+                    "type": "string",
+                    "enum": [
+                      "true",
+                      "false"
+                    ]
+                  },
+                  "margin": {
+                    "type": "string"
+                  },
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "description": "Exactly one index.html and its assets as separate files parts. Use unique bare filenames of 1–128 letters, digits, dots, underscores or hyphens without directory paths."
+                  }
+                },
+                "anyOf": [
+                  {
+                    "required": [
+                      "html"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "url"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "markdown"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "files"
+                    ]
+                  }
+                ],
+                "description": "HTML takes precedence over URL. With Markdown, HTML can provide the {{markdown}} layout. Uploaded index.html takes precedence over text inputs."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/screenshots": {
+      "post": {
+        "operationId": "postScreenshots",
+        "tags": [
+          "screenshots"
+        ],
+        "summary": "PNG screenshot",
+        "externalDocs": {
+          "url": "https://apimink.com/products/screenshots.md"
+        },
+        "responses": {
+          "200": {
+            "description": "PNG screenshot",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "html": {
+                    "type": "string",
+                    "example": "<h1>Field notes</h1>"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "png",
+                      "jpeg"
+                    ],
+                    "example": "png"
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "markdown": {
+                    "type": "string"
+                  },
+                  "width": {
+                    "type": "string"
+                  },
+                  "height": {
+                    "type": "string"
+                  },
+                  "quality": {
+                    "type": "string"
+                  },
+                  "full_page": {
+                    "type": "string",
+                    "enum": [
+                      "true",
+                      "false"
+                    ]
+                  },
+                  "scale_factor": {
+                    "type": "string"
+                  }
+                },
+                "anyOf": [
+                  {
+                    "required": [
+                      "html"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "url"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "markdown"
+                    ]
+                  }
+                ],
+                "description": "HTML takes precedence over URL. With Markdown, HTML can provide the {{markdown}} layout."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/images": {
+      "post": {
+        "operationId": "postImages",
+        "tags": [
+          "image-processing"
+        ],
+        "summary": "PNG thumbnail",
+        "externalDocs": {
+          "url": "https://apimink.com/products/image-processing.md"
+        },
+        "responses": {
+          "200": {
+            "description": "PNG thumbnail",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "width": {
+                    "type": "string",
+                    "example": "240"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "png",
+                      "jpeg",
+                      "webp"
+                    ],
+                    "example": "png"
+                  },
+                  "height": {
+                    "type": "string"
+                  },
+                  "fit": {
+                    "type": "string",
+                    "enum": [
+                      "contain",
+                      "cover",
+                      "fill"
+                    ]
+                  },
+                  "quality": {
+                    "type": "string"
+                  },
+                  "rotate": {
+                    "type": "string"
+                  },
+                  "auto_orient": {
+                    "type": "string",
+                    "enum": [
+                      "true",
+                      "false"
+                    ]
+                  },
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/office/to-pdf": {
+      "post": {
+        "operationId": "postOfficeToPdf",
+        "tags": [
+          "office-to-pdf"
+        ],
+        "summary": "Converted PDF",
+        "externalDocs": {
+          "url": "https://apimink.com/products/office-to-pdf.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Converted PDF",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/images/remove-background": {
+      "post": {
+        "operationId": "postImagesRemoveBackground",
+        "tags": [
+          "background-removal"
+        ],
+        "summary": "PNG with transparency",
+        "externalDocs": {
+          "url": "https://apimink.com/products/background-removal.md"
+        },
+        "responses": {
+          "200": {
+            "description": "PNG with transparency",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "png",
+                      "webp"
+                    ],
+                    "example": "png"
+                  },
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/email": {
+      "post": {
+        "operationId": "postEmail",
+        "tags": [
+          "email-validation"
+        ],
+        "summary": "Syntax, role and disposable-address flags",
+        "externalDocs": {
+          "url": "https://apimink.com/products/email-validation.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Syntax, role and disposable-address flags",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "syntax_valid": true,
+                  "domain": "example.com",
+                  "role": true,
+                  "disposable": false,
+                  "free_provider": false,
+                  "suggestion": null,
+                  "dns": null,
+                  "mailbox": "not_checked"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "dns": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "email"
+                ],
+                "additionalProperties": false
+              },
+              "example": {
+                "email": "sales@example.com",
+                "dns": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/timezone": {
+      "post": {
+        "operationId": "postTimezone",
+        "tags": [
+          "time-zone"
+        ],
+        "summary": "Local time and UTC offset",
+        "externalDocs": {
+          "url": "https://apimink.com/products/time-zone.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Local time and UTC offset",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "zone": "America/New_York",
+                  "utc": "2026-07-01T12:00:00Z",
+                  "local": "2026-07-01T08:00:00-04:00",
+                  "offset_minutes": -240,
+                  "daylight_saving": true
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "zone": {
+                    "type": "string"
+                  },
+                  "at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "zone"
+                ],
+                "additionalProperties": false
+              },
+              "example": {
+                "zone": "Europe/Paris",
+                "at": "2026-07-01T12:00:00Z"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/iban": {
+      "post": {
+        "operationId": "postIban",
+        "tags": [
+          "iban-validation"
+        ],
+        "summary": "IBAN checksum and country",
+        "externalDocs": {
+          "url": "https://apimink.com/products/iban-validation.md"
+        },
+        "responses": {
+          "200": {
+            "description": "IBAN checksum and country",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "valid": true,
+                  "country": "GB",
+                  "normalized": "GB82WEST12345698765432",
+                  "bic_format_valid": true,
+                  "account": "not_checked"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "iban": {
+                    "type": "string"
+                  },
+                  "bic": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "iban"
+                ],
+                "additionalProperties": false
+              },
+              "example": {
+                "iban": "GB82WEST12345698765432"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/swift": {
+      "post": {
+        "operationId": "postSwift",
+        "tags": [
+          "swift-bic"
+        ],
+        "summary": "SWIFT/BIC structure, country and branch",
+        "externalDocs": {
+          "url": "https://apimink.com/products/swift-bic.md"
+        },
+        "responses": {
+          "200": {
+            "description": "SWIFT/BIC structure, country and branch",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "valid": true,
+                  "normalized": "DEUTDEFF500",
+                  "country": "DE",
+                  "matches_country": null,
+                  "institution": "DEUT",
+                  "passive_participant": false,
+                  "branch": "500",
+                  "check": "structure",
+                  "registered": "not_checked"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "bic": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z]{2}$"
+                  }
+                },
+                "required": [
+                  "bic"
+                ],
+                "additionalProperties": false
+              },
+              "example": {
+                "bic": "DEUTDEFF500"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/routing": {
+      "post": {
+        "operationId": "postRouting",
+        "tags": [
+          "routing-number"
+        ],
+        "summary": "Routing number check digit or structure",
+        "externalDocs": {
+          "url": "https://apimink.com/products/routing-number.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Routing number check digit or structure",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "country": "US",
+                  "normalized": "111000038",
+                  "valid": true,
+                  "format_valid": true,
+                  "federal_reserve_symbol": "1110",
+                  "institution_identifier": "0003",
+                  "check": "checksum",
+                  "institution": "not_checked",
+                  "account": "not_checked"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "country": {
+                    "type": "string",
+                    "pattern": "^(US|CA|AU|GB|IN)$"
+                  },
+                  "number": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "country",
+                  "number"
+                ],
+                "additionalProperties": false
+              },
+              "example": {
+                "country": "US",
+                "number": "111000038"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tax-id": {
+      "post": {
+        "operationId": "postTaxId",
+        "tags": [
+          "tax-id"
+        ],
+        "summary": "Business and tax identifier check digit",
+        "externalDocs": {
+          "url": "https://apimink.com/products/tax-id.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Business and tax identifier check digit",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "country": "GB",
+                  "kind": "vat",
+                  "normalized": "815382334",
+                  "valid": true,
+                  "format_valid": true,
+                  "check": "checksum",
+                  "registered": "not_checked",
+                  "note": null
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "country": {
+                    "type": "string",
+                    "pattern": "^(GB|AU|CN|BR)$"
+                  },
+                  "number": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "country",
+                  "number"
+                ],
+                "additionalProperties": false
+              },
+              "example": {
+                "country": "GB",
+                "number": "GB815382334"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/holidays": {
+      "post": {
+        "operationId": "postHolidays",
+        "tags": [
+          "holidays"
+        ],
+        "summary": "Holiday and next business date",
+        "externalDocs": {
+          "url": "https://apimink.com/products/holidays.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Holiday and next business date",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "country": "US",
+                  "date": "2026-12-25",
+                  "holidays": [
+                    "Christmas"
+                  ],
+                  "business_day": false,
+                  "next_business_day": "2026-12-28",
+                  "result": "2026-12-28",
+                  "business_days": null
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "country": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z]{2}$"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "end": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "year": {
+                    "type": "integer",
+                    "minimum": 2000,
+                    "maximum": 2035
+                  },
+                  "add": {
+                    "type": "integer",
+                    "minimum": -260,
+                    "maximum": 260
+                  }
+                },
+                "description": "Use {} to list countries. Otherwise send country and either year or date. With a date, add and end are mutually exclusive.",
+                "additionalProperties": false
+              },
+              "example": {
+                "country": "US",
+                "date": "2026-12-25",
+                "add": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/barcodes": {
+      "post": {
+        "operationId": "postBarcodes",
+        "tags": [
+          "barcodes"
+        ],
+        "summary": "Base64-encoded QR image",
+        "externalDocs": {
+          "url": "https://apimink.com/products/barcodes.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Base64-encoded QR image",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "format": "QR_CODE",
+                  "width": 256,
+                  "height": 256,
+                  "media_type": "image/png",
+                  "image_base64": "iVBORw0KGgo…"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "maxLength": 512
+                      },
+                      "format": {
+                        "type": "string"
+                      },
+                      "size": {
+                        "type": "integer",
+                        "minimum": 128,
+                        "maximum": 1024
+                      },
+                      "output": {
+                        "type": "string",
+                        "enum": [
+                          "png",
+                          "svg"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "image_base64": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "image_base64"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "example": {
+                "text": "SKU-4815",
+                "format": "QR_CODE",
+                "size": 320
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/domain": {
+      "post": {
+        "operationId": "postDomain",
+        "tags": [
+          "domain-info"
+        ],
+        "summary": "Public DNS records",
+        "externalDocs": {
+          "url": "https://apimink.com/products/domain-info.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Public DNS records",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "domain": "example.com",
+                  "exists": true,
+                  "mx": [
+                    "0 ."
+                  ],
+                  "nameservers": [
+                    "a.iana-servers.net.",
+                    "b.iana-servers.net."
+                  ],
+                  "spf": true,
+                  "dmarc": true,
+                  "tls": null
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "domain": {
+                    "type": "string"
+                  },
+                  "tls": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "domain"
+                ],
+                "additionalProperties": false
+              },
+              "example": {
+                "domain": "example.com",
+                "tls": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/web/diff": {
+      "post": {
+        "operationId": "postWebDiff",
+        "tags": [
+          "web-diff"
+        ],
+        "summary": "One changed price and a reusable snapshot",
+        "externalDocs": {
+          "url": "https://apimink.com/products/web-diff.md"
+        },
+        "responses": {
+          "200": {
+            "description": "One changed price and a reusable snapshot",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "baseline",
+                        "unchanged",
+                        "changed"
+                      ]
+                    },
+                    "snapshot": {
+                      "type": "object",
+                      "properties": {
+                        "version": {
+                          "type": "integer",
+                          "const": 1
+                        },
+                        "scope": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "etag": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "last_modified": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time"
+                        },
+                        "blocks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[kb][a-f0-9]{24}$"
+                              },
+                              "kind": {
+                                "type": "string"
+                              },
+                              "hash": {
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{64}$"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "kind",
+                              "hash"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 1000
+                        }
+                      },
+                      "required": [
+                        "version",
+                        "scope",
+                        "blocks"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "added": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "updated": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "removed": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "moved": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "unchanged": {
+                      "type": "integer"
+                    },
+                    "not_modified": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "snapshot"
+                  ]
+                },
+                "example": {
+                  "source": "html",
+                  "status": "changed",
+                  "snapshot": {
+                    "version": 1,
+                    "scope": "995cf20a9c45daaf0a2cc31e85c290032ced97aadbac6c9d625595f5ce0ed427",
+                    "blocks": [
+                      {
+                        "id": "b9ecf73b6ee31b5102067c86e",
+                        "kind": "p",
+                        "hash": "410273e2eb225a8371a24a440227550cf9e0575a74faf9c3e948e9b8d2cb5c8b"
+                      }
+                    ],
+                    "etag": null,
+                    "last_modified": null
+                  },
+                  "added": [],
+                  "updated": [
+                    {
+                      "id": "b9ecf73b6ee31b5102067c86e",
+                      "kind": "p",
+                      "index": 0,
+                      "before": "Price 29 USD",
+                      "text": "Price 35 USD"
+                    }
+                  ],
+                  "removed": [],
+                  "moved": [],
+                  "unchanged": 0,
+                  "not_modified": false
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "html": {
+                    "type": "string",
+                    "maxLength": 524288
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "maxLength": 2048
+                  },
+                  "javascript": {
+                    "type": "boolean"
+                  },
+                  "previous_html": {
+                    "type": "string",
+                    "maxLength": 524288
+                  },
+                  "snapshot": {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "type": "integer",
+                        "const": 1
+                      },
+                      "scope": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "etag": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "last_modified": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date-time"
+                      },
+                      "blocks": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[kb][a-f0-9]{24}$"
+                            },
+                            "kind": {
+                              "type": "string"
+                            },
+                            "hash": {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{64}$"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "kind",
+                            "hash"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 1000
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "scope",
+                      "blocks"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "oneOf": [
+                  {
+                    "required": [
+                      "html"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "url"
+                    ]
+                  }
+                ],
+                "not": {
+                  "required": [
+                    "previous_html",
+                    "snapshot"
+                  ]
+                },
+                "description": "Send html or url. Start a baseline by omitting previous_html and snapshot. Reuse snapshot on the same URL and mode or provide the previous HTML to include old text. JavaScript rendering requires a URL.",
+                "additionalProperties": false
+              },
+              "example": {
+                "previous_html": "<main><p>Price 29 USD</p></main>",
+                "html": "<main><p>Price 35 USD</p></main>"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/web/extract": {
+      "post": {
+        "operationId": "postWebExtract",
+        "tags": [
+          "web-extraction"
+        ],
+        "summary": "Page text, Markdown and links",
+        "externalDocs": {
+          "url": "https://apimink.com/products/web-extraction.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Page text, Markdown and links",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "title": "News",
+                  "description": null,
+                  "text": "Hello",
+                  "markdown": "# Hello",
+                  "links": [],
+                  "images": [],
+                  "source": "html"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "html": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "javascript": {
+                    "type": "boolean"
+                  }
+                },
+                "oneOf": [
+                  {
+                    "required": [
+                      "html"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "url"
+                    ]
+                  }
+                ],
+                "additionalProperties": false
+              },
+              "example": {
+                "html": "<main><h1>Field notes</h1><p>Day one</p></main>"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/merge": {
+      "post": {
+        "operationId": "postPdfMerge",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Merge several PDFs into one, in the order they are sent.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Merge several PDFs into one, in the order they are sent.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 2,
+                    "maxItems": 20
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/split": {
+      "post": {
+        "operationId": "postPdfSplit",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Split one PDF by page ranges, every N pages, or into single pages.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Split one PDF by page ranges, every N pages, or into single pages.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "ranges": {
+                    "type": "string"
+                  },
+                  "every": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/rotate": {
+      "post": {
+        "operationId": "postPdfRotate",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Rotate all or selected pages by 90, 180 or 270 degrees.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Rotate all or selected pages by 90, 180 or 270 degrees.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "angle": {
+                    "type": "string",
+                    "example": "90"
+                  },
+                  "pages": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files",
+                  "angle"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/pages": {
+      "post": {
+        "operationId": "postPdfPages",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Keep, drop or reorder pages by listing the pages you want, in order.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Keep, drop or reorder pages by listing the pages you want, in order.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "pages": {
+                    "type": "string",
+                    "example": "1"
+                  }
+                },
+                "required": [
+                  "files",
+                  "pages"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/metadata": {
+      "post": {
+        "operationId": "postPdfMetadata",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Read page count, page sizes, version, document information and whether the file is tagged, linearized, signed or holds a form.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Read page count, page sizes, version, document information and whether the file is tagged, linearized, signed or holds a form.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "author": {
+                    "type": "string"
+                  },
+                  "subject": {
+                    "type": "string"
+                  },
+                  "keywords": {
+                    "type": "string"
+                  },
+                  "creator": {
+                    "type": "string"
+                  },
+                  "bookmarks": {
+                    "type": "string"
+                  },
+                  "at": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files",
+                  "bookmarks"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/set-metadata": {
+      "post": {
+        "operationId": "postPdfSetMetadata",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Write title, author, subject, keywords or creator into the document information.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Write title, author, subject, keywords or creator into the document information.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "title": {
+                    "type": "string",
+                    "example": "Order 0042"
+                  },
+                  "author": {
+                    "type": "string"
+                  },
+                  "subject": {
+                    "type": "string"
+                  },
+                  "keywords": {
+                    "type": "string"
+                  },
+                  "creator": {
+                    "type": "string"
+                  },
+                  "bookmarks": {
+                    "type": "string"
+                  },
+                  "at": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files",
+                  "bookmarks"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/clear-metadata": {
+      "post": {
+        "operationId": "postPdfClearMetadata",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Remove the document information: title, author, subject, keywords and creator.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Remove the document information: title, author, subject, keywords and creator.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "bookmarks": {
+                    "type": "string"
+                  },
+                  "at": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files",
+                  "bookmarks"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/bookmarks": {
+      "post": {
+        "operationId": "postPdfBookmarks",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Read the outline: every bookmark's title, page and nesting level.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Read the outline: every bookmark's title, page and nesting level.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "bookmarks": {
+                    "type": "string"
+                  },
+                  "at": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files",
+                  "bookmarks"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/set-bookmarks": {
+      "post": {
+        "operationId": "postPdfSetBookmarks",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Replace the outline with a JSON list of bookmarks.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Replace the outline with a JSON list of bookmarks.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "bookmarks": {
+                    "type": "string",
+                    "example": "[{\"title\":\"Order\",\"page\":1,\"level\":1}]"
+                  },
+                  "at": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files",
+                  "bookmarks"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/insert": {
+      "post": {
+        "operationId": "postPdfInsert",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Insert all pages of a second PDF before a given page of the first.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Insert all pages of a second PDF before a given page of the first.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "at": {
+                    "type": "string",
+                    "example": "1"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/extract-text": {
+      "post": {
+        "operationId": "postPdfExtractText",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Extract the text of every page, or of selected pages.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Extract the text of every page, or of selected pages.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "pages": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/watermark": {
+      "post": {
+        "operationId": "postPdfWatermark",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Draw a text watermark on every page.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Draw a text watermark on every page.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "text": {
+                    "type": "string",
+                    "example": "DRAFT"
+                  },
+                  "position": {
+                    "type": "string"
+                  },
+                  "opacity": {
+                    "type": "string"
+                  },
+                  "font_size": {
+                    "type": "string"
+                  },
+                  "color": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files",
+                  "text"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/page-numbers": {
+      "post": {
+        "operationId": "postPdfPageNumbers",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Draw page numbers on every page.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Draw page numbers on every page.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "position": {
+                    "type": "string"
+                  },
+                  "start": {
+                    "type": "string"
+                  },
+                  "font_size": {
+                    "type": "string"
+                  },
+                  "color": {
+                    "type": "string"
+                  },
+                  "format": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/protect": {
+      "post": {
+        "operationId": "postPdfProtect",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Encrypt a PDF with a user password and an owner password.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Encrypt a PDF with a user password and an owner password.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "user_password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "owner_password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "permissions": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files",
+                  "user_password"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/unlock": {
+      "post": {
+        "operationId": "postPdfUnlock",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Remove the password from a PDF you can open.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Remove the password from a PDF you can open.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                },
+                "required": [
+                  "files",
+                  "password"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/compress": {
+      "post": {
+        "operationId": "postPdfCompress",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Reduce the file size of a PDF by recompressing its images and streams.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Reduce the file size of a PDF by recompressing its images and streams.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/pdf-to-jpg": {
+      "post": {
+        "operationId": "postPdfPdfToJpg",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Render PDF pages as JPEG images, returned as a zip.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Render PDF pages as JPEG images, returned as a zip.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "dpi": {
+                    "type": "string"
+                  },
+                  "first": {
+                    "type": "string",
+                    "example": "1"
+                  },
+                  "last": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/pdf-to-png": {
+      "post": {
+        "operationId": "postPdfPdfToPng",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Render PDF pages as PNG images, returned as a zip.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Render PDF pages as PNG images, returned as a zip.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "dpi": {
+                    "type": "string"
+                  },
+                  "first": {
+                    "type": "string",
+                    "example": "1"
+                  },
+                  "last": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/header-footer": {
+      "post": {
+        "operationId": "postPdfHeaderFooter",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Draw a text line at the top (header) and bottom (footer) of every page.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Draw a text line at the top (header) and bottom (footer) of every page.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "header": {
+                    "type": "string",
+                    "example": "Order 0042"
+                  },
+                  "footer": {
+                    "type": "string",
+                    "example": "Page {n} of {total}"
+                  },
+                  "align": {
+                    "type": "string"
+                  },
+                  "font_size": {
+                    "type": "string"
+                  },
+                  "margin": {
+                    "type": "string"
+                  },
+                  "color": {
+                    "type": "string"
+                  },
+                  "start": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/stamp-pdf": {
+      "post": {
+        "operationId": "postPdfStampPdf",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Stamp the pages of a second PDF onto the corresponding pages of a document.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Stamp the pages of a second PDF onto the corresponding pages of a document.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "pages": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/redact": {
+      "post": {
+        "operationId": "postPdfRedact",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Remove text and annotations in selected areas on simple text pages. Unverifiable removal returns 422 without charge.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Remove text and annotations in selected areas on simple text pages. Unverifiable removal returns 422 without charge.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Redacted-Characters": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-APIMink-Redacted-Annotations": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "description": "Text and annotations only. Pages with images, nested drawing content, forms or ambiguous glyph mapping can return 422 without charge.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "regions": {
+                    "type": "string",
+                    "example": "[{\"page\":1,\"bbox\":[0.09,0.09,0.9,0.13]}]"
+                  },
+                  "color": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files",
+                  "regions"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/validate": {
+      "post": {
+        "operationId": "postPdfValidate",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Check a PDF for structural problems and report what a strict reader will reject.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Check a PDF for structural problems and report what a strict reader will reject.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/form": {
+      "post": {
+        "operationId": "postPdfForm",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "List the fields of a form: name, type, page, position, current value and the options of choice fields.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "List the fields of a form: name, type, page, position, current value and the options of choice fields.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/set-form": {
+      "post": {
+        "operationId": "postPdfSetForm",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Fill the fields of a form with the values you send, leaving every other field as it is.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Fill the fields of a form with the values you send, leaving every other field as it is.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "fields": {
+                    "type": "string",
+                    "example": "{\"first_name\":\"Ada\"}"
+                  }
+                },
+                "required": [
+                  "files",
+                  "fields"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/flatten-form": {
+      "post": {
+        "operationId": "postPdfFlattenForm",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Draw the current values of a form onto its pages and remove the form, so the PDF can no longer be filled in.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Draw the current values of a form onto its pages and remove the form, so the PDF can no longer be filled in.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/attachments": {
+      "post": {
+        "operationId": "postPdfAttachments",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "List the files embedded in a PDF.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "List the files embedded in a PDF.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/extract-attachments": {
+      "post": {
+        "operationId": "postPdfExtractAttachments",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Extract the files embedded in a PDF, returned as a zip.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Extract the files embedded in a PDF, returned as a zip.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "names": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/add-attachments": {
+      "post": {
+        "operationId": "postPdfAddAttachments",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Embed files in a PDF. Send the PDF first, then the files to embed.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Embed files in a PDF. Send the PDF first, then the files to embed.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 2,
+                    "maxItems": 51
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/sign": {
+      "post": {
+        "operationId": "postPdfSign",
+        "tags": [
+          "pdf-toolkit"
+        ],
+        "summary": "Sign with your certificate and optional timestamp. Synchronous only. The entire request must fit the inline limit, up to 8 MiB.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/pdf-toolkit.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Sign with your certificate and optional timestamp. Synchronous only. The entire request must fit the inline limit, up to 8 MiB.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "description": "Synchronous only. Upload PDF then PKCS #12. Total body up to 8 MiB or the lower inline limit. Never submit a certificate to a job.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "certificate_password": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "timestamp_url": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "location": {
+                    "type": "string"
+                  },
+                  "contact": {
+                    "type": "string"
+                  },
+                  "page": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/uploads": {
+      "post": {
+        "operationId": "postPdfUploads",
+        "tags": [
+          "ocr"
+        ],
+        "summary": "Register PDF files. PUT each file to its signed URL using only the returned headers.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/ocr.md"
+        },
+        "responses": {
+          "201": {
+            "description": "Register PDF files. PUT each file to its signed URL using only the returned headers.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "files": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "file_id": {
+                            "type": "string"
+                          },
+                          "method": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "headers": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    },
+                    "expires_at": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "size": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "content_type": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "size"
+                      ]
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/jobs": {
+      "post": {
+        "operationId": "postPdfJobs",
+        "tags": [
+          "ocr"
+        ],
+        "summary": "Submit a job once and retain job_id for polling.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/ocr.md"
+        },
+        "responses": {
+          "202": {
+            "description": "Submit a job once and retain job_id for polling.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "job_id": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "poll_url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "replace-with-a-new-request-id"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "type": "string",
+                    "enum": [
+                      "merge",
+                      "split",
+                      "rotate",
+                      "pages",
+                      "metadata",
+                      "set-metadata",
+                      "clear-metadata",
+                      "bookmarks",
+                      "set-bookmarks",
+                      "insert",
+                      "extract-text",
+                      "watermark",
+                      "page-numbers",
+                      "protect",
+                      "unlock",
+                      "compress",
+                      "pdf-to-jpg",
+                      "pdf-to-png",
+                      "header-footer",
+                      "stamp-pdf",
+                      "redact",
+                      "validate",
+                      "form",
+                      "set-form",
+                      "flatten-form",
+                      "attachments",
+                      "extract-attachments",
+                      "add-attachments",
+                      "ocr"
+                    ]
+                  },
+                  "file_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1
+                  },
+                  "fields": {
+                    "type": "object"
+                  },
+                  "callback_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "operation",
+                  "file_ids"
+                ]
+              },
+              "example": {
+                "operation": "ocr",
+                "file_ids": [
+                  "REPLACE_WITH_FILE_ID"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pdf/jobs/{id}": {
+      "get": {
+        "operationId": "getPdfJobsId",
+        "tags": [
+          "ocr"
+        ],
+        "summary": "Poll until succeeded or failed. Fetch result.url without API authorization.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/ocr.md"
+        },
+        "responses": {
+          "200": {
+            "description": "Poll until succeeded or failed. Fetch result.url without API authorization.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "job_id": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        },
+                        "headers": {
+                          "type": "object"
+                        },
+                        "content_type": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "REPLACE_WITH_JOB_ID"
+          }
+        ]
+      }
+    },
+    "/v1/documents/parse": {
+      "post": {
+        "operationId": "postDocumentsParse",
+        "tags": [
+          "document-parse"
+        ],
+        "summary": "Parse one uploaded PDF into Markdown and page-cited chunks.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/document-parse.md"
+        },
+        "responses": {
+          "202": {
+            "description": "Parse one uploaded PDF into Markdown and page-cited chunks.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "job_id": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "poll_url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "replace-with-a-new-request-id"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file_id": {
+                    "type": "string"
+                  },
+                  "ocr": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "off",
+                      "always"
+                    ],
+                    "default": "auto"
+                  },
+                  "formats": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "markdown",
+                        "chunks"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 2,
+                    "uniqueItems": true
+                  },
+                  "chunking": {
+                    "type": "object",
+                    "properties": {
+                      "max_chars": {
+                        "type": "integer",
+                        "minimum": 64,
+                        "maximum": 8000,
+                        "default": 1200
+                      },
+                      "overlap_chars": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4000,
+                        "description": "Up to half max_chars. Default is 10% of max_chars, capped at 120."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "limits": {
+                    "type": "object",
+                    "properties": {
+                      "max_pages": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100,
+                        "default": 50
+                      },
+                      "max_ocr_pages": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "default": 10
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "callback_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "file_id"
+                ],
+                "additionalProperties": false
+              },
+              "example": {
+                "file_id": "REPLACE_WITH_FILE_ID",
+                "ocr": "auto"
+              }
+            }
+          }
+        },
+        "description": "Register one PDF (up to 32 MiB) with POST /v1/pdf/uploads, then PUT with the provided headers only. Poll GET /v1/pdf/jobs/{id}. Download result.url without API credentials. Result JSON includes markdown, chunks[].text, chunks[].sources[].page (1-based), bbox [left,top,right,bottom] normalized from top left, method (text or ocr), usage and warnings. Page limits fail the whole job."
+      }
+    },
+    "/v1/documents/extract": {
+      "post": {
+        "operationId": "postDocumentsExtract",
+        "tags": [
+          "document-extract"
+        ],
+        "summary": "Extract invoice or order fields with evidence.",
+        "externalDocs": {
+          "url": "https://apimink.com/products/document-extract.md"
+        },
+        "responses": {
+          "202": {
+            "description": "Extract invoice or order fields with evidence.",
+            "headers": {
+              "X-APIMink-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Cost": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-APIMink-Credits-Remaining": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "job_id": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "poll_url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "replace-with-a-new-request-id"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file_id": {
+                    "type": "string"
+                  },
+                  "ocr": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "off",
+                      "always"
+                    ],
+                    "default": "auto"
+                  },
+                  "limits": {
+                    "type": "object",
+                    "properties": {
+                      "max_pages": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100,
+                        "default": 50
+                      },
+                      "max_ocr_pages": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "default": 10
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "callback_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "template": {
+                    "type": "string",
+                    "enum": [
+                      "invoice",
+                      "order"
+                    ]
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "invoice_number",
+                        "order_number",
+                        "date",
+                        "due_date",
+                        "supplier",
+                        "customer",
+                        "currency",
+                        "subtotal",
+                        "tax",
+                        "shipping",
+                        "total",
+                        "barcode"
+                      ]
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "maxItems": 11
+                  }
+                },
+                "required": [
+                  "file_id",
+                  "template"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "template": {
+                          "const": "invoice"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "fields": {
+                          "items": {
+                            "not": {
+                              "enum": [
+                                "order_number"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "template": {
+                          "const": "order"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "fields": {
+                          "items": {
+                            "not": {
+                              "enum": [
+                                "invoice_number",
+                                "due_date"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "example": {
+                "file_id": "REPLACE_WITH_FILE_ID",
+                "template": "order"
+              }
+            }
+          }
+        },
+        "description": "Register one PDF (32 MiB max) using /v1/pdf/uploads. PUT it using only the supplied headers. Poll GET /v1/pdf/jobs/{id} and download result.url without credentials. The JSON contains fields with value, status (found, missing, conflict, invalid or review) and evidence (raw, page, block_id, method and optional bbox). Missing, conflicting and invalid fields have null values. Check review_required and checks.totals. Request barcode explicitly to read one per page. Local English and Chinese rules."
+      }
+    }
+  }
+}
